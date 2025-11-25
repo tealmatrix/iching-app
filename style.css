@@ -1,0 +1,621 @@
+/* ==================== DESIGN SYSTEM ==================== */
+:root {
+    /* Colors - Deep cosmic theme */
+    --color-bg-primary: #0a0a1a;
+    --color-bg-secondary: #151525;
+    --color-bg-tertiary: #1f1f35;
+    --color-accent-primary: #8b5cf6;
+    --color-accent-secondary: #d946ef;
+    --color-accent-gold: #fbbf24;
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-text-muted: #94a3b8;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-accent: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-gold: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    --gradient-cosmic: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 50%, #1e1b4b 100%);
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 20px rgba(139, 92, 246, 0.3);
+
+    /* Typography */
+    --font-display: 'Cinzel', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* ==================== BASE STYLES ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+.app-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ==================== SCREENS ==================== */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.screen.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+}
+
+.screen.sliding-out {
+    transform: translateX(-30%);
+    opacity: 0.5;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+    padding: var(--space-md) var(--space-md);
+    background: var(--color-bg-secondary);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.app-title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-xs);
+}
+
+.app-subtitle {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.screen-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--color-text-primary);
+}
+
+.back-btn {
+    position: absolute;
+    left: var(--space-md);
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    color: var(--color-accent-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:active {
+    transform: translateY(-50%) scale(0.95);
+    background: rgba(139, 92, 246, 0.2);
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--space-lg) var(--space-md);
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ==================== HOME SCREEN ==================== */
+.action-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+}
+
+.action-card {
+    background: var(--color-bg-secondary);
+    border: 2px solid rgba(139, 92, 246, 0.2);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.action-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.action-card:active::before {
+    opacity: 0.1;
+}
+
+.action-card:active {
+    transform: scale(0.98);
+}
+
+.action-card.primary {
+    border-color: rgba(139, 92, 246, 0.5);
+    box-shadow: var(--shadow-glow);
+}
+
+.card-icon {
+    font-size: 4rem;
+    margin-bottom: var(--space-md);
+    filter: drop-shadow(0 4px 12px rgba(139, 92, 246, 0.3));
+}
+
+.action-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text-primary);
+    position: relative;
+}
+
+.action-card p {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    position: relative;
+}
+
+/* ==================== CASTING SCREEN ==================== */
+.coins-container {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+    margin: var(--space-xl) 0;
+    perspective: 1000px;
+}
+
+.coin {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-gold);
+    border-radius: 50%;
+    box-shadow: var(--shadow-md), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+.coin::before {
+    content: '陰';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--color-bg-primary);
+}
+
+.coin.flipping {
+    animation: coinFlip 0.6s ease;
+}
+
+@keyframes coinFlip {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    50% {
+        transform: rotateY(900deg);
+    }
+
+    100% {
+        transform: rotateY(1800deg);
+    }
+}
+
+.coin.heads::before {
+    content: '陽';
+}
+
+.hexagram-building {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lines-container {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+.hexagram-line {
+    width: 200px;
+    height: 20px;
+    background: var(--color-text-primary);
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+    animation: lineAppear 0.5s ease;
+    position: relative;
+}
+
+@keyframes lineAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hexagram-line.broken {
+    background: linear-gradient(to right,
+            var(--color-text-primary) 0%,
+            var(--color-text-primary) 45%,
+            transparent 45%,
+            transparent 55%,
+            var(--color-text-primary) 55%,
+            var(--color-text-primary) 100%);
+}
+
+.hexagram-line.changing {
+    animation: pulsing 1.5s ease infinite;
+}
+
+@keyframes pulsing {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+    }
+}
+
+.cast-button {
+    width: 100%;
+    max-width: 300px;
+    margin: var(--space-xl) auto 0;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--gradient-primary);
+    color: var(--color-text-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1.125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-glow);
+    display: block;
+}
+
+.cast-button:active {
+    transform: scale(0.98);
+}
+
+.cast-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.instructions {
+    text-align: center;
+    margin-top: var(--space-lg);
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+}
+
+.line-count {
+    margin-top: var(--space-sm);
+    font-weight: 600;
+    color: var(--color-accent-primary);
+}
+
+/* ==================== RESULT SCREEN ==================== */
+.result-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.hexagram-info {
+    text-align: center;
+}
+
+.hexagram-number {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-accent-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.hexagram-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    margin-bottom: var(--space-md);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hexagram-quote {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    font-style: italic;
+    padding: 0 var(--space-md);
+}
+
+/* ==================== RESULT CARD ==================== */
+.hexagram-image-container {
+    width: 100%;
+    max-width: 320px;
+    /* Very constrained width */
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    background: var(--color-bg-secondary);
+    /* FORCE Portrait aspect ratio */
+    aspect-ratio: 2 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hexagram-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Ensure the whole image fits inside the portrait frame */
+    display: block;
+}
+
+.changing-lines {
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    text-align: center;
+}
+
+.changing-lines h3 {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    margin-bottom: var(--space-sm);
+    color: var(--color-accent-primary);
+}
+
+.changing-lines p {
+    color: var(--color-text-secondary);
+}
+
+.action-buttons {
+    display: flex;
+    gap: var(--space-sm);
+    flex-direction: column;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: var(--space-md);
+    background: var(--color-bg-secondary);
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:active {
+    transform: scale(0.98);
+    background: rgba(139, 92, 246, 0.1);
+}
+
+/* ==================== BROWSE SCREEN ==================== */
+.search-bar {
+    margin-bottom: var(--space-lg);
+}
+
+.search-bar input {
+    width: 100%;
+    padding: var(--space-md);
+    background: var(--color-bg-secondary);
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-size: 1rem;
+    font-family: var(--font-body);
+}
+
+.search-bar input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: var(--color-accent-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.hexagrams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--space-md);
+    padding-bottom: var(--space-xl);
+}
+
+.hexagram-card {
+    background: var(--color-bg-secondary);
+    border: 2px solid rgba(139, 92, 246, 0.2);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card-thumb {
+    width: 100%;
+    aspect-ratio: 2/3;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: var(--space-sm);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hexagram-card:active {
+    transform: scale(0.95);
+    border-color: var(--color-accent-primary);
+}
+
+.hexagram-card .number {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--color-accent-primary);
+    margin-bottom: 2px;
+}
+
+.hexagram-card .title {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    line-height: 1.3;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 768px) {
+    .app-container {
+        max-width: 600px;
+        margin: 0 auto;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .hexagrams-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+/* ==================== UTILITIES ==================== */
+.hidden {
+    display: none !important;
+}
+
+/* ==================== PWA SAFE AREAS ==================== */
+@supports (padding: max(0px)) {
+    .header {
+        padding-top: max(var(--space-md), env(safe-area-inset-top));
+        padding-left: max(var(--space-md), env(safe-area-inset-left));
+        padding-right: max(var(--space-md), env(safe-area-inset-right));
+    }
+
+    .main-content {
+        padding-left: max(var(--space-md), env(safe-area-inset-left));
+        padding-right: max(var(--space-md), env(safe-area-inset-right));
+        padding-bottom: max(var(--space-lg), env(safe-area-inset-bottom));
+    }
+}

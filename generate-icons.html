@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Icon Generator</title>
+</head>
+<body>
+    <canvas id="canvas192" width="192" height="192"></canvas>
+    <canvas id="canvas512" width="512" height="512"></canvas>
+    <script>
+        function createIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw hexagram symbol
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = size / 30;
+            ctx.lineCap = 'round';
+            
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const lineWidth = size * 0.4;
+            const lineHeight = size * 0.05;
+            const lineSpacing = size * 0.08;
+            
+            // Draw 6 lines (3 solid, 3 broken to represent a hexagram)
+            for (let i = 0; i < 6; i++) {
+                const y = centerY - (2.5 * lineSpacing) + (i * lineSpacing);
+                
+                if (i % 2 === 0) {
+                    // Solid line (yang)
+                    ctx.beginPath();
+                    ctx.moveTo(centerX - lineWidth / 2, y);
+                    ctx.lineTo(centerX + lineWidth / 2, y);
+                    ctx.stroke();
+                } else {
+                    // Broken line (yin)
+                    ctx.beginPath();
+                    ctx.moveTo(centerX - lineWidth / 2, y);
+                    ctx.lineTo(centerX - lineWidth / 8, y);
+                    ctx.stroke();
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(centerX + lineWidth / 8, y);
+                    ctx.lineTo(centerX + lineWidth / 2, y);
+                    ctx.stroke();
+                }
+            }
+        }
+        
+        createIcon(document.getElementById('canvas192'), 192);
+        createIcon(document.getElementById('canvas512'), 512);
+        
+        // Download instructions
+        console.log('Right-click each canvas and save as:');
+        console.log('- icon-192.png');
+        console.log('- icon-512.png');
+    </script>
+</body>
+</html>

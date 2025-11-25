@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a1a">
+    <title>I Ching Oracle</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <div class="header">
+                <h1 class="app-title">I Ching Oracle</h1>
+                <p class="app-subtitle">The Book of Changes</p>
+            </div>
+
+            <div class="main-content">
+                <div class="action-cards">
+                    <button class="action-card primary" id="castBtn">
+                        <div class="card-icon">🪙</div>
+                        <h2>Cast the Coins</h2>
+                        <p>Receive guidance from the oracle</p>
+                    </button>
+
+                    <button class="action-card secondary" id="browseBtn">
+                        <div class="card-icon">📖</div>
+                        <h2>Browse Hexagrams</h2>
+                        <p>Explore all 64 hexagrams</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Casting Screen -->
+        <div id="castingScreen" class="screen">
+            <div class="header">
+                <button class="back-btn" id="backFromCasting">←</button>
+                <h1 class="screen-title">Casting the Coins</h1>
+            </div>
+
+            <div class="main-content">
+                <div class="coins-container" id="coinsContainer">
+                    <div class="coin"></div>
+                    <div class="coin"></div>
+                    <div class="coin"></div>
+                </div>
+
+                <div class="hexagram-building" id="hexagramBuilding">
+                    <div class="lines-container" id="linesContainer"></div>
+                </div>
+
+                <button class="cast-button" id="flipCoinsBtn">
+                    <span>Flip Coins</span>
+                </button>
+
+                <div class="instructions">
+                    <p>Focus on your question and flip the coins six times to build your hexagram.</p>
+                    <p class="line-count" id="lineCount">Line <span id="currentLine">1</span> of 6</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="screen">
+            <div class="header">
+                <button class="back-btn" id="backFromResult">←</button>
+                <h1 class="screen-title">Your Hexagram</h1>
+            </div>
+
+            <div class="main-content result-content">
+                <div class="hexagram-info">
+                    <h2 class="hexagram-number" id="hexagramNumber">#1</h2>
+                    <h1 class="hexagram-title" id="hexagramTitle">The Creative</h1>
+                    <p class="hexagram-quote" id="hexagramQuote"></p>
+                </div>
+
+                <div class="hexagram-image-container" id="hexagramImageContainer">
+                    <img id="hexagramImage" src="" alt="Hexagram">
+                </div>
+
+                <div class="changing-lines" id="changingLinesDiv" style="display: none;">
+                    <h3>Changing Lines</h3>
+                    <p id="changingLinesText"></p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" id="castAgainBtn">Cast Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browse Screen -->
+        <div id="browseScreen" class="screen">
+            <div class="header">
+                <button class="back-btn" id="backFromBrowse">←</button>
+                <h1 class="screen-title">All Hexagrams</h1>
+            </div>
+
+            <div class="main-content">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search hexagrams...">
+                </div>
+
+                <div class="hexagrams-grid" id="hexagramsGrid"></div>
+            </div>
+        </div>
+
+        <!-- Detail Screen -->
+        <div id="detailScreen" class="screen">
+            <div class="header">
+                <button class="back-btn" id="backFromDetail">←</button>
+                <h1 class="screen-title">Hexagram Detail</h1>
+            </div>
+
+            <div class="main-content result-content">
+                <div class="hexagram-info">
+                    <h2 class="hexagram-number" id="detailHexagramNumber">#1</h2>
+                    <h1 class="hexagram-title" id="detailHexagramTitle">The Creative</h1>
+                    <p class="hexagram-quote" id="detailHexagramQuote"></p>
+                </div>
+
+                <div class="hexagram-image-container" id="detailHexagramImageContainer">
+                    <img id="detailHexagramImage" src="" alt="Hexagram">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="hexagram-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
